@@ -11,7 +11,7 @@ RUN npm run build
 
 # Etapa 2: Imagen final liviana para ejecucion
 FROM node:20-alpine
-
+RUN apk upgrade --no-cache
 WORKDIR /usr/src/app
 
 COPY package*.json ./
