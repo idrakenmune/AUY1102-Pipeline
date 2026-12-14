@@ -186,3 +186,18 @@ Contributions are welcome! read our [Contributor's Guide](./docs/CONTRIBUTING.md
 
 ## Release v1.0.0
 - Integracion de flujo GitFlow y limpieza de credenciales.
+
+---
+# Resumen EFT — CI/CD y DevSecOps
+
+## Estrategia de Branching (GitFlow)
+- `main`: rama de producción con etiquetas de versión (`v1.0.0`, `v1.0.1`).
+- `develop`: rama de integración continua.
+- `feature/limpiar-credenciales`: reemplazo de credenciales hardcodeadas por variables de entorno.
+- `release/v1.0.0`: preparación de versión para paso a producción.
+- `hotfix/parche-seguridad-docker`: actualización de paquetes Alpine en `Dockerfile`.
+
+## Pipeline CI/CD y Controles DevSecOps
+- **Validación:** `npm ci`, ESLint, pruebas unitarias con cobertura (10 suites, 18 tests) y `npm run build`.
+- **Calidad y Seguridad:** SonarCloud (`lcov.info`), GitHub Advanced Security (CodeQL y Dependabot) y Snyk.
+- **Contenedores:** `Dockerfile` multi-stage (`node:20-alpine`), publicación en Docker Hub (`idrakenmune/auy1102-pipeline:latest`) y escaneo con Docker Scout.
