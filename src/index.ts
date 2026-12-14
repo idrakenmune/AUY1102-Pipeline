@@ -1,7 +1,7 @@
 export * from './value-object';
 
-const apiKey = '12345-abcde-67890-fghij';
-const githubToken = 'ghp_1234567890abcdefghijklmnopqrstuvwx';
+const apiKey = process.env.API_KEY || '';
+const githubToken = process.env.GITHUB_TOKEN || '';
 
 export function fetchData() {
   fetch(`https://api.example.com/data?api_key=${apiKey}`)
